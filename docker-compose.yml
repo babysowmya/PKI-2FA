@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    container_name: pki-2fa-api
+
+  cron:
+    build: .
+    command: ["python", "scripts/log_2fa_cron.py"]
+    volumes:
+      - .:/app
+    container_name: pki-2fa-cron
